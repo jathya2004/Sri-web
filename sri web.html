@@ -1,0 +1,1884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sri Karate & Fitness Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@400;700;900&family=Inter:wght@300;400;500;600&family=Noto+Sans+Sinhala:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #CC0000;
+    --red-dark: #990000;
+    --red-light: #FF2222;
+    --black: #0A0A0A;
+    --white: #FFFFFF;
+    --off-white: #F8F5F0;
+    --gray: #888;
+    --gold: #C9A84C;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+    height: 75px;
+    background: rgba(10,10,10,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(204,0,0,0.3);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+  }
+
+  .nav-logo img {
+    height: 50px;
+    filter: drop-shadow(0 0 8px rgba(204,0,0,0.5));
+  }
+
+  .nav-title {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+  }
+
+  .nav-title span:first-child {
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--red);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .nav-title span:last-child {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    color: var(--gray);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--red); }
+
+  .nav-cta {
+    background: var(--red);
+    color: var(--white) !important;
+    padding: 10px 24px;
+    border-radius: 2px;
+    letter-spacing: 2px !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--red-dark) !important; color: var(--white) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 100px 8% 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 70% 50%, rgba(204,0,0,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-bg-text {
+    position: absolute;
+    right: -2%;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(120px, 18vw, 260px);
+    color: rgba(204,0,0,0.04);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+    letter-spacing: -4px;
+  }
+
+  .hero-left {
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(204,0,0,0.15);
+    border: 1px solid rgba(204,0,0,0.3);
+    border-radius: 2px;
+    padding: 6px 16px;
+    margin-bottom: 32px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--red-light);
+    font-weight: 600;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--red-light);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .hero-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(36px, 5vw, 68px);
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+
+  .hero-title .accent { color: var(--red); }
+
+  .hero-subtitle {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(14px, 2vw, 20px);
+    color: var(--gold);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    font-weight: 400;
+  }
+
+  .hero-desc {
+    font-size: 16px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.8;
+    max-width: 480px;
+    margin-bottom: 48px;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--red);
+    color: var(--white);
+    padding: 16px 40px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 2px;
+    display: inline-block;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .btn-primary:hover { background: var(--red-dark); transform: translateY(-1px); }
+
+  .btn-outline {
+    border: 1px solid rgba(255,255,255,0.25);
+    color: var(--white);
+    padding: 16px 40px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 2px;
+    display: inline-block;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .btn-outline:hover { border-color: var(--red); background: rgba(204,0,0,0.08); }
+
+  .hero-right {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-logo-wrap {
+    position: relative;
+    width: 420px;
+    height: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-logo-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(204,0,0,0.2);
+  }
+
+  .hero-logo-ring:nth-child(1) { animation: rotate 20s linear infinite; }
+  .hero-logo-ring:nth-child(2) {
+    inset: 20px;
+    border-color: rgba(204,0,0,0.12);
+    animation: rotate 15s linear infinite reverse;
+  }
+
+  @keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .hero-logo-ring::after {
+    content: '';
+    position: absolute;
+    top: -4px; left: 50%;
+    width: 8px; height: 8px;
+    background: var(--red);
+    border-radius: 50%;
+    transform: translateX(-50%);
+  }
+
+  .hero-logo-img {
+    width: 300px;
+    height: 300px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 30px rgba(204,0,0,0.4)) drop-shadow(0 0 60px rgba(204,0,0,0.2));
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    padding-top: 48px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    margin-top: 48px;
+  }
+
+  .hero-stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    color: var(--red);
+    line-height: 1;
+  }
+
+  .hero-stat-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+    margin-top: 4px;
+  }
+
+  /* SECTION COMMON */
+  section {
+    padding: 100px 8%;
+  }
+
+  .section-tag {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--red);
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  .section-desc {
+    font-size: 16px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.8;
+    max-width: 560px;
+  }
+
+  /* ABOUT */
+  .about {
+    background: #0E0E0E;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    margin-top: 60px;
+  }
+
+  .about-visual {
+    position: relative;
+  }
+
+  .about-logo-large {
+    width: 100%;
+    max-width: 380px;
+    filter: drop-shadow(0 20px 60px rgba(204,0,0,0.3));
+  }
+
+  .about-deco {
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    width: 120px;
+    height: 120px;
+    border: 2px solid rgba(204,0,0,0.3);
+    border-radius: 2px;
+  }
+
+  .about-deco::before {
+    content: '';
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(204,0,0,0.15);
+    border-radius: 2px;
+  }
+
+  .about-content {}
+
+  .about-features {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .about-feature {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  .about-feature-icon {
+    width: 44px;
+    height: 44px;
+    background: rgba(204,0,0,0.1);
+    border: 1px solid rgba(204,0,0,0.25);
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 22px;
+  }
+
+  .about-feature-text h4 {
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .about-feature-text p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.6;
+  }
+
+  /* PROGRAMS */
+  .programs {
+    background: var(--black);
+  }
+
+  .programs-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 60px;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+
+  .programs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: rgba(204,0,0,0.1);
+    border: 1px solid rgba(204,0,0,0.1);
+  }
+
+  .program-card {
+    background: #0A0A0A;
+    padding: 40px 36px;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+    transition: background 0.3s;
+  }
+
+  .program-card:hover {
+    background: #111;
+  }
+
+  .program-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--red);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .program-card:hover::after { transform: scaleX(1); }
+
+  .program-icon {
+    font-size: 40px;
+    margin-bottom: 24px;
+    display: block;
+  }
+
+  .program-age {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--red);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  .program-name {
+    font-family: 'Cinzel', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    color: var(--white);
+  }
+
+  .program-desc {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.7;
+    margin-bottom: 28px;
+  }
+
+  .program-features-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .program-features-list li {
+    font-size: 12px;
+    color: rgba(255,255,255,0.55);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .program-features-list li::before {
+    content: '';
+    width: 14px;
+    height: 1px;
+    background: var(--red);
+    flex-shrink: 0;
+  }
+
+  /* SCHEDULE */
+  .schedule {
+    background: #0E0E0E;
+  }
+
+  .schedule-table-wrap {
+    margin-top: 60px;
+    overflow-x: auto;
+  }
+
+  .schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px;
+  }
+
+  .schedule-table th {
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    padding: 16px 24px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    text-align: left;
+    font-weight: 400;
+  }
+
+  .schedule-table td {
+    padding: 20px 24px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    font-size: 14px;
+    color: rgba(255,255,255,0.75);
+    vertical-align: middle;
+  }
+
+  .schedule-table tr:hover td {
+    background: rgba(204,0,0,0.04);
+  }
+
+  .schedule-class {
+    font-weight: 600;
+    color: var(--white);
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+  }
+
+  .schedule-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border-radius: 2px;
+    font-weight: 600;
+  }
+
+  .badge-beginner { background: rgba(201,168,76,0.15); color: var(--gold); }
+  .badge-intermediate { background: rgba(204,0,0,0.15); color: #FF6666; }
+  .badge-advanced { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.7); }
+  .badge-fitness { background: rgba(50,200,100,0.12); color: #5CD080; }
+
+  /* SENSEI */
+  .sensei {
+    background: var(--black);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .sensei::before {
+    content: 'SENSEI';
+    position: absolute;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 200px;
+    color: rgba(255,255,255,0.015);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .sensei-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    margin-top: 60px;
+  }
+
+  .instructor-card {
+    background: #0E0E0E;
+    border: 1px solid rgba(204,0,0,0.15);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .instructor-header {
+    background: rgba(204,0,0,0.08);
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border-bottom: 1px solid rgba(204,0,0,0.1);
+  }
+
+  .instructor-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: rgba(204,0,0,0.15);
+    border: 2px solid rgba(204,0,0,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    margin-bottom: 20px;
+  }
+
+  .instructor-name {
+    font-family: 'Cinzel', serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .instructor-title {
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--red);
+    font-weight: 600;
+  }
+
+  .instructor-belt {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 14px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 1px;
+  }
+
+  .belt-strip {
+    height: 4px;
+    width: 30px;
+    background: #1a1a1a;
+    border-radius: 1px;
+  }
+
+  .instructor-details {
+    padding: 32px 40px;
+  }
+
+  .detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-size: 13px;
+  }
+
+  .detail-row:last-child { border-bottom: none; }
+  .detail-label { color: rgba(255,255,255,0.4); }
+  .detail-value { color: var(--white); font-weight: 500; }
+
+  .sensei-philosophy {
+    position: relative;
+    z-index: 2;
+  }
+
+  .philosophy-quote {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(22px, 3vw, 34px);
+    font-weight: 400;
+    line-height: 1.5;
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 24px;
+    padding-left: 24px;
+    border-left: 3px solid var(--red);
+  }
+
+  .philosophy-author {
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    padding-left: 24px;
+    margin-bottom: 48px;
+  }
+
+  .achievements {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 48px;
+  }
+
+  .achievement {
+    background: #0E0E0E;
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 2px;
+    padding: 24px;
+  }
+
+  .achievement-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--red);
+    line-height: 1;
+  }
+
+  .achievement-desc {
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 1px;
+    margin-top: 4px;
+    text-transform: uppercase;
+  }
+
+  /* GALLERY */
+  .gallery {
+    background: #0A0A0A;
+    padding: 100px 8%;
+  }
+
+  .gallery-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: 200px 200px;
+    gap: 4px;
+  }
+
+  .gallery-item {
+    background: #1A1A1A;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .gallery-item:first-child {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  .gallery-item:hover .gallery-overlay {
+    opacity: 1;
+  }
+
+  .gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(204,0,0,0.7);
+    opacity: 0;
+    transition: opacity 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .gallery-pattern {
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 10px,
+        rgba(204,0,0,0.03) 10px,
+        rgba(204,0,0,0.03) 20px
+      );
+  }
+
+  /* PRICING */
+  .pricing {
+    background: #0E0E0E;
+  }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 60px;
+  }
+
+  .pricing-card {
+    background: var(--black);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 2px;
+    padding: 40px 32px;
+    position: relative;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .pricing-card:hover {
+    border-color: rgba(204,0,0,0.3);
+    transform: translateY(-4px);
+  }
+
+  .pricing-card.featured {
+    border-color: var(--red);
+    background: #0d0000;
+  }
+
+  .pricing-popular {
+    position: absolute;
+    top: -1px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--red);
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 700;
+    padding: 5px 18px;
+    color: var(--white);
+  }
+
+  .pricing-plan {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 16px;
+  }
+
+  .pricing-price {
+    margin-bottom: 8px;
+  }
+
+  .pricing-currency {
+    font-family: 'Cinzel', serif;
+    font-size: 18px;
+    vertical-align: top;
+    color: rgba(255,255,255,0.6);
+    line-height: 2;
+  }
+
+  .pricing-amount {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .pricing-period {
+    font-size: 12px;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    display: block;
+  }
+
+  .pricing-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 36px;
+    padding-top: 28px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .pricing-features li {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .pricing-features li::before {
+    content: '✓';
+    color: var(--red);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .pricing-btn {
+    display: block;
+    text-align: center;
+    padding: 14px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+
+  .pricing-btn-outline {
+    border: 1px solid rgba(255,255,255,0.15);
+    color: var(--white);
+  }
+
+  .pricing-btn-outline:hover { border-color: var(--red); color: var(--red); }
+
+  .pricing-btn-solid {
+    background: var(--red);
+    color: var(--white);
+  }
+
+  .pricing-btn-solid:hover { background: var(--red-dark); }
+
+  /* CONTACT */
+  .contact {
+    background: var(--black);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    margin-top: 60px;
+  }
+
+  .contact-info {}
+
+  .contact-item {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    margin-bottom: 32px;
+  }
+
+  .contact-icon {
+    width: 48px;
+    height: 48px;
+    background: rgba(204,0,0,0.1);
+    border: 1px solid rgba(204,0,0,0.2);
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .contact-text h4 {
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 8px;
+    font-weight: 400;
+  }
+
+  .contact-text p {
+    font-size: 15px;
+    color: var(--white);
+    line-height: 1.6;
+  }
+
+  .contact-social {
+    display: flex;
+    gap: 12px;
+    margin-top: 40px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .social-btn {
+    width: 44px;
+    height: 44px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    text-decoration: none;
+    transition: background 0.2s, border-color 0.2s;
+    cursor: pointer;
+  }
+
+  .social-btn:hover { background: rgba(204,0,0,0.15); border-color: rgba(204,0,0,0.3); }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .form-group label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    font-weight: 500;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 2px;
+    padding: 14px 16px;
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+    -webkit-appearance: none;
+  }
+
+  .form-group select option { background: #1a1a1a; }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: rgba(204,0,0,0.4);
+  }
+
+  .form-group textarea { resize: none; min-height: 120px; }
+
+  .form-submit {
+    background: var(--red);
+    color: var(--white);
+    border: none;
+    padding: 16px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: background 0.2s;
+    margin-top: 8px;
+  }
+
+  .form-submit:hover { background: var(--red-dark); }
+
+  /* FOOTER */
+  footer {
+    background: #060606;
+    border-top: 1px solid rgba(204,0,0,0.15);
+    padding: 60px 8% 32px;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    margin-bottom: 32px;
+  }
+
+  .footer-brand {}
+
+  .footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    text-decoration: none;
+  }
+
+  .footer-logo img {
+    height: 44px;
+    filter: drop-shadow(0 0 6px rgba(204,0,0,0.4));
+  }
+
+  .footer-brand-name {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 1px;
+  }
+
+  .footer-tagline {
+    font-size: 13px;
+    color: rgba(255,255,255,0.35);
+    line-height: 1.7;
+    max-width: 280px;
+    margin-bottom: 24px;
+  }
+
+  .footer-col-title {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 20px;
+    font-weight: 700;
+  }
+
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .footer-links a {
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--red); }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .footer-copy {
+    font-size: 12px;
+    color: rgba(255,255,255,0.25);
+  }
+
+  .footer-copy span { color: var(--red); }
+
+  /* ANIMATIONS */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* SCROLL LINE */
+  .scroll-line {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    background: var(--red);
+    z-index: 9999;
+    transition: width 0.1s;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding-top: 120px; text-align: center; }
+    .hero-right { display: none; }
+    .hero-buttons { justify-content: center; }
+    .hero-stats { justify-content: center; }
+    .about-grid, .sensei-grid, .contact-grid { grid-template-columns: 1fr; }
+    .programs-grid { grid-template-columns: 1fr; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="scroll-line" id="scrollLine"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <img src="/mnt/user-data/uploads/WhatsApp_Image_2026-05-29_at_10_57_47_AM.jpeg" alt="Sri Karate Logo" onerror="this.style.display='none'">
+    <div class="nav-title">
+      <span>Sri Karate</span>
+      <span>& Fitness Academy</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#schedule">Schedule</a></li>
+    <li><a href="#sensei">Instructors</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#contact" class="nav-cta">Enroll Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-text">道</div>
+  <div class="hero-left fade-up">
+    <div class="hero-badge">Now Enrolling 2026 Batches</div>
+    <h1 class="hero-title">
+      Sri Karate<br>
+      <span class="accent">&amp; Fitness</span><br>
+      Academy
+    </h1>
+    <p class="hero-subtitle">The Way of the Empty Hand</p>
+    <p class="hero-desc">
+      Train under expert guidance in traditional Karate-Do combined with modern fitness. Build discipline, strength, and confidence from your very first class.
+    </p>
+    <div class="hero-buttons">
+      <a href="#contact" class="btn-primary">Start Training Today</a>
+      <a href="#programs" class="btn-outline">View Programs</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">500+</div>
+        <div class="hero-stat-label">Students Trained</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">15+</div>
+        <div class="hero-stat-label">Years of Excellence</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">50+</div>
+        <div class="hero-stat-label">Championships</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-logo-wrap">
+      <div class="hero-logo-ring"></div>
+      <div class="hero-logo-ring"></div>
+      <img
+        class="hero-logo-img"
+        src="/mnt/user-data/uploads/WhatsApp_Image_2026-05-29_at_10_57_47_AM.jpeg"
+        alt="Sri Karate Academy Logo"
+      >
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-tag">Who We Are</div>
+  <h2 class="section-title">Excellence in Martial Arts<br>Since 2009</h2>
+  <div class="about-grid">
+    <div class="about-visual fade-up">
+      <img
+        class="about-logo-large"
+        src="/mnt/user-data/uploads/WhatsApp_Image_2026-05-29_at_10_57_47_AM.jpeg"
+        alt="Sri Karate Academy"
+        onerror="this.style.background='rgba(204,0,0,0.1)'; this.style.height='380px'; this.style.display='flex'; this.style.alignItems='center'; this.style.justifyContent='center';"
+      >
+      <div class="about-deco"></div>
+    </div>
+    <div class="about-content fade-up">
+      <p class="section-desc">
+        Sri Karate & Fitness Academy is Sri Lanka's premier martial arts institution, offering authentic Karate-Do training blended with contemporary fitness methods. We cultivate not just fighters — but disciplined, focused, and resilient individuals.
+      </p>
+      <div class="about-features">
+        <div class="about-feature">
+          <div class="about-feature-icon">🥋</div>
+          <div class="about-feature-text">
+            <h4>Traditional Karate-Do</h4>
+            <p>Rooted in authentic Japanese tradition — kata, kumite, and kihon taught with precision and respect.</p>
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="about-feature-icon">🏋️</div>
+          <div class="about-feature-text">
+            <h4>Modern Fitness Integration</h4>
+            <p>Strength, conditioning, and functional movement programs tailored for all levels.</p>
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="about-feature-icon">🏆</div>
+          <div class="about-feature-text">
+            <h4>Competitive Excellence</h4>
+            <p>Proven track record in district, provincial, and national championship competitions.</p>
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="about-feature-icon">👨‍👩‍👧</div>
+          <div class="about-feature-text">
+            <h4>Family-Friendly Environment</h4>
+            <p>A safe, welcoming space for children, adults, and families to grow together.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section class="programs" id="programs">
+  <div class="programs-header">
+    <div>
+      <div class="section-tag">What We Offer</div>
+      <h2 class="section-title">Training Programs</h2>
+    </div>
+    <p class="section-desc" style="max-width: 320px;">Every program is designed by certified black-belt instructors for maximum progress.</p>
+  </div>
+  <div class="programs-grid fade-up">
+    <div class="program-card">
+      <span class="program-icon">🤸</span>
+      <div class="program-age">Ages 5 – 12</div>
+      <div class="program-name">Little Warriors</div>
+      <p class="program-desc">Fun, energetic classes that build coordination, discipline, and self-confidence in young children through basic karate fundamentals.</p>
+      <ul class="program-features-list">
+        <li>Basic Kata & Kihon</li>
+        <li>Balance & Coordination</li>
+        <li>Discipline & Focus</li>
+        <li>Grading System</li>
+      </ul>
+    </div>
+    <div class="program-card">
+      <span class="program-icon">🥋</span>
+      <div class="program-age">Ages 13 – 17</div>
+      <div class="program-name">Junior Karate</div>
+      <p class="program-desc">Structured training for teenagers covering advanced kata, sparring techniques, and tournament preparation under expert supervision.</p>
+      <ul class="program-features-list">
+        <li>Advanced Kata & Kumite</li>
+        <li>Sparring Practice</li>
+        <li>Tournament Prep</li>
+        <li>Belt Progression</li>
+      </ul>
+    </div>
+    <div class="program-card">
+      <span class="program-icon">⚡</span>
+      <div class="program-age">Ages 18+</div>
+      <div class="program-name">Adult Karate</div>
+      <p class="program-desc">Comprehensive adult training from beginner white belt through black belt mastery, with flexible scheduling for working professionals.</p>
+      <ul class="program-features-list">
+        <li>Full Syllabus Training</li>
+        <li>Black Belt Pathway</li>
+        <li>Flexible Timings</li>
+        <li>International Grading</li>
+      </ul>
+    </div>
+    <div class="program-card">
+      <span class="program-icon">💪</span>
+      <div class="program-age">All Ages</div>
+      <div class="program-name">Fitness & Conditioning</div>
+      <p class="program-desc">High-intensity fitness classes combining martial arts movement patterns with modern strength and cardio conditioning techniques.</p>
+      <ul class="program-features-list">
+        <li>Cardio Kickboxing</li>
+        <li>Strength Training</li>
+        <li>Core Conditioning</li>
+        <li>Flexibility & Mobility</li>
+      </ul>
+    </div>
+    <div class="program-card">
+      <span class="program-icon">🛡️</span>
+      <div class="program-age">Women Only</div>
+      <div class="program-name">Self-Defence for Women</div>
+      <p class="program-desc">Practical, real-world self-defense techniques taught in a safe and supportive environment, empowering women of all ages and fitness levels.</p>
+      <ul class="program-features-list">
+        <li>Situational Awareness</li>
+        <li>Practical Techniques</li>
+        <li>Confidence Building</li>
+        <li>Weekend Workshops</li>
+      </ul>
+    </div>
+    <div class="program-card">
+      <span class="program-icon">🏅</span>
+      <div class="program-age">Elite Batch</div>
+      <div class="program-name">Competition Squad</div>
+      <p class="program-desc">An intensive performance program for serious competitors aiming for district, provincial, and national tournament success.</p>
+      <ul class="program-features-list">
+        <li>Advanced Sparring</li>
+        <li>Video Analysis</li>
+        <li>Sports Psychology</li>
+        <li>Tournament Support</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section class="schedule" id="schedule">
+  <div class="section-tag">Class Timetable</div>
+  <h2 class="section-title">Weekly Schedule</h2>
+  <p class="section-desc">Find a class time that fits your life. All classes run throughout the week with dedicated morning and evening slots.</p>
+  <div class="schedule-table-wrap fade-up">
+    <table class="schedule-table">
+      <thead>
+        <tr>
+          <th>Day</th>
+          <th>Time</th>
+          <th>Program</th>
+          <th>Level</th>
+          <th>Duration</th>
+          <th>Slots</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Monday</td>
+          <td>6:00 AM – 7:00 AM</td>
+          <td><span class="schedule-class">Adult Karate</span></td>
+          <td><span class="schedule-badge badge-beginner">Beginner</span></td>
+          <td>60 min</td>
+          <td>8 Available</td>
+        </tr>
+        <tr>
+          <td>Monday</td>
+          <td>5:00 PM – 6:30 PM</td>
+          <td><span class="schedule-class">Little Warriors</span></td>
+          <td><span class="schedule-badge badge-beginner">All Levels</span></td>
+          <td>90 min</td>
+          <td>5 Available</td>
+        </tr>
+        <tr>
+          <td>Tuesday</td>
+          <td>6:30 PM – 8:00 PM</td>
+          <td><span class="schedule-class">Junior Karate</span></td>
+          <td><span class="schedule-badge badge-intermediate">Intermediate</span></td>
+          <td>90 min</td>
+          <td>6 Available</td>
+        </tr>
+        <tr>
+          <td>Wednesday</td>
+          <td>6:00 AM – 7:00 AM</td>
+          <td><span class="schedule-class">Fitness & Conditioning</span></td>
+          <td><span class="schedule-badge badge-fitness">All Levels</span></td>
+          <td>60 min</td>
+          <td>10 Available</td>
+        </tr>
+        <tr>
+          <td>Wednesday</td>
+          <td>5:30 PM – 7:30 PM</td>
+          <td><span class="schedule-class">Competition Squad</span></td>
+          <td><span class="schedule-badge badge-advanced">Elite</span></td>
+          <td>120 min</td>
+          <td>4 Available</td>
+        </tr>
+        <tr>
+          <td>Thursday</td>
+          <td>6:00 PM – 7:30 PM</td>
+          <td><span class="schedule-class">Adult Karate</span></td>
+          <td><span class="schedule-badge badge-intermediate">Intermediate</span></td>
+          <td>90 min</td>
+          <td>7 Available</td>
+        </tr>
+        <tr>
+          <td>Friday</td>
+          <td>6:30 PM – 8:00 PM</td>
+          <td><span class="schedule-class">Self-Defence for Women</span></td>
+          <td><span class="schedule-badge badge-beginner">All Levels</span></td>
+          <td>90 min</td>
+          <td>8 Available</td>
+        </tr>
+        <tr>
+          <td>Saturday</td>
+          <td>8:00 AM – 10:00 AM</td>
+          <td><span class="schedule-class">Competition Squad</span></td>
+          <td><span class="schedule-badge badge-advanced">Elite</span></td>
+          <td>120 min</td>
+          <td>4 Available</td>
+        </tr>
+        <tr>
+          <td>Saturday</td>
+          <td>4:00 PM – 5:30 PM</td>
+          <td><span class="schedule-class">Little Warriors</span></td>
+          <td><span class="schedule-badge badge-beginner">All Levels</span></td>
+          <td>90 min</td>
+          <td>6 Available</td>
+        </tr>
+        <tr>
+          <td>Sunday</td>
+          <td>7:00 AM – 9:00 AM</td>
+          <td><span class="schedule-class">Adult Karate — Open Mat</span></td>
+          <td><span class="schedule-badge badge-advanced">Advanced</span></td>
+          <td>120 min</td>
+          <td>Open</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- SENSEI -->
+<section class="sensei" id="sensei">
+  <div class="section-tag">Meet the Team</div>
+  <h2 class="section-title">Lead Instructor</h2>
+  <div class="sensei-grid">
+    <div class="instructor-card fade-up">
+      <div class="instructor-header">
+        <div class="instructor-avatar">🥋</div>
+        <div class="instructor-name">Charka Fernando</div>
+        <div class="instructor-title">Chief Instructor & Founder</div>
+        <div class="instructor-belt">
+          <div class="belt-strip" style="background: #1a1a1a;"></div>
+          <span>4th Dan Black Belt</span>
+          <div class="belt-strip" style="background: #1a1a1a;"></div>
+        </div>
+      </div>
+      <div class="instructor-details">
+        <div class="detail-row">
+          <span class="detail-label">Discipline</span>
+          <span class="detail-value">Shotokan Karate-Do</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Certification</span>
+          <span class="detail-value">WKF kumithe coach</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Experience</span>
+          <span class="detail-value">20+ Years</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">National Titles</span>
+          <span class="detail-value">Multiple Champion</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Affiliation</span>
+          <span class="detail-value">Sri Lanka Karate Federation</span>
+        </div>
+      </div>
+    </div>
+    <div class="sensei-philosophy fade-up">
+      <blockquote class="philosophy-quote">
+        "Karate is not about fighting others. It is about fighting yourself — the laziness, the fear, the doubt — and becoming better every single day."
+      </blockquote>
+      <p class="philosophy-author">— Founder, Sri Karate & Fitness Academy</p>
+      <p class="section-desc">
+        Our founding sensei established Sri Karate & Fitness Academy with a mission to make authentic martial arts training accessible to every Sri Lankan. With decades of competitive and teaching experience, every class reflects a deep commitment to student growth, safety, and character development.
+      </p>
+      <div class="achievements">
+        <div class="achievement">
+          <div class="achievement-num">500+</div>
+          <div class="achievement-desc">Students Trained</div>
+        </div>
+        <div class="achievement">
+          <div class="achievement-num">15+</div>
+          <div class="achievement-desc">Years Teaching</div>
+        </div>
+        <div class="achievement">
+          <div class="achievement-num">50+</div>
+          <div class="achievement-desc">Medals Won</div>
+        </div>
+        <div class="achievement">
+          <div class="achievement-num">100%</div>
+          <div class="achievement-desc">Pass Rate for Gradings</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="gallery-header">
+    <div class="section-tag">Academy Life</div>
+    <h2 class="section-title">Training & Events</h2>
+  </div>
+  <div class="gallery-grid fade-up">
+    <div class="gallery-item">
+      <div class="gallery-pattern"></div>
+      <span>🥋</span>
+      <div class="gallery-overlay">Kata Training</div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-pattern"></div>
+      <span>🏆</span>
+      <div class="gallery-overlay">Championship</div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-pattern"></div>
+      <span>👊</span>
+      <div class="gallery-overlay">Kumite</div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-pattern"></div>
+      <span>🤸</span>
+      <div class="gallery-overlay">Kids Class</div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-pattern"></div>
+      <span>💪</span>
+      <div class="gallery-overlay">Conditioning</div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-pattern"></div>
+      <span>🎽</span>
+      <div class="gallery-overlay">Grading Day</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="section-tag">Membership</div>
+  <h2 class="section-title">Simple, Transparent Pricing</h2>
+  <p class="section-desc">No hidden fees. Choose the plan that works for you and start training right away.</p>
+  <div class="pricing-grid">
+    <div class="pricing-card fade-up">
+      <div class="pricing-plan">Starter</div>
+      <div class="pricing-price">
+        <span class="pricing-currency">Rs.</span>
+        <span class="pricing-amount">3500</span>
+      </div>
+      <span class="pricing-period">per month</span>
+      <ul class="pricing-features">
+        <li>2 Classes per Week</li>
+        <li>One Program Access</li>
+        <li>Uniform Discount</li>
+        <li>Grading Eligibility</li>
+        <li>Academy Membership Card</li>
+      </ul>
+      <a href="#contact" class="pricing-btn pricing-btn-outline">Get Started</a>
+    </div>
+    <div class="pricing-card featured fade-up">
+      <div class="pricing-popular">Most Popular</div>
+      <div class="pricing-plan">Standard</div>
+      <div class="pricing-price">
+        <span class="pricing-currency">Rs.</span>
+        <span class="pricing-amount">5500</span>
+      </div>
+      <span class="pricing-period">per month</span>
+      <ul class="pricing-features">
+        <li>Unlimited Classes</li>
+        <li>Two Programs Access</li>
+        <li>Free Uniform (1st month)</li>
+        <li>Priority Grading</li>
+        <li>Competition Support</li>
+        <li>Fitness Assessment</li>
+      </ul>
+      <a href="#contact" class="pricing-btn pricing-btn-solid">Enroll Now</a>
+    </div>
+    <div class="pricing-card fade-up">
+      <div class="pricing-plan">Family</div>
+      <div class="pricing-price">
+        <span class="pricing-currency">Rs.</span>
+        <span class="pricing-amount">8500</span>
+      </div>
+      <span class="pricing-period">per month</span>
+      <ul class="pricing-features">
+        <li>Up to 3 Family Members</li>
+        <li>All Programs Access</li>
+        <li>Free Uniforms</li>
+        <li>Competition Entry Support</li>
+        <li>Monthly Progress Report</li>
+        <li>Private Session (1/month)</li>
+      </ul>
+      <a href="#contact" class="pricing-btn pricing-btn-outline">Enroll Family</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-tag">Get In Touch</div>
+  <h2 class="section-title">Enroll or Enquire</h2>
+  <div class="contact-grid">
+    <div class="contact-info fade-up">
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div class="contact-text">
+          <h4>Location</h4>
+          <p>[Your Academy Address]<br>Sri Lanka</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div class="contact-text">
+          <h4>Phone / WhatsApp</h4>
+          <p>+94 XX XXX XXXX</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📧</div>
+        <div class="contact-text">
+          <h4>Email</h4>
+          <p>info@srikakarte.lk</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        <div class="contact-text">
+          <h4>Office Hours</h4>
+          <p>Mon – Fri: 8:00 AM – 8:00 PM<br>Sat – Sun: 7:00 AM – 5:00 PM</p>
+        </div>
+      </div>
+      <div class="contact-social">
+        <a class="social-btn" title="Facebook">📘</a>
+        <a class="social-btn" title="Instagram">📸</a>
+        <a class="social-btn" title="YouTube">▶️</a>
+        <a class="social-btn" title="WhatsApp">💬</a>
+      </div>
+    </div>
+    <div class="fade-up">
+      <div class="contact-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="Kasun">
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Perera">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Phone / WhatsApp</label>
+          <input type="tel" placeholder="+94 77 123 4567">
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="kasun@email.com">
+        </div>
+        <div class="form-group">
+          <label>Program Interested In</label>
+          <select>
+            <option value="">Select a program...</option>
+            <option>Little Warriors (Ages 5–12)</option>
+            <option>Junior Karate (Ages 13–17)</option>
+            <option>Adult Karate (18+)</option>
+            <option>Fitness & Conditioning</option>
+            <option>Self-Defence for Women</option>
+            <option>Competition Squad</option>
+            <option>Family Membership</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Tell us about your experience level, any questions, or preferred class timings..."></textarea>
+        </div>
+        <button class="form-submit" onclick="handleSubmit(this)">Send Enquiry →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="footer-logo">
+        <img src="/mnt/user-data/uploads/WhatsApp_Image_2026-05-29_at_10_57_47_AM.jpeg" alt="Logo" onerror="this.style.display='none'">
+        <span class="footer-brand-name">Sri Karate & Fitness Academy</span>
+      </a>
+      <p class="footer-tagline">Training body, mind, and spirit through the discipline of Karate-Do. Sri Lanka's trusted martial arts institution.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Programs</div>
+      <ul class="footer-links">
+        <li><a href="#programs">Little Warriors</a></li>
+        <li><a href="#programs">Junior Karate</a></li>
+        <li><a href="#programs">Adult Karate</a></li>
+        <li><a href="#programs">Fitness Classes</a></li>
+        <li><a href="#programs">Competition Squad</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Academy</div>
+      <ul class="footer-links">
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#sensei">Instructors</a></li>
+        <li><a href="#schedule">Schedule</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact</div>
+      <ul class="footer-links">
+        <li><a href="#contact">Enroll Now</a></li>
+        <li><a href="#">WhatsApp Us</a></li>
+        <li><a href="#">Facebook Page</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">YouTube Channel</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 <span>Sri Karate & Fitness Academy</span>. All rights reserved.</p>
+    <p class="footer-copy">Built with 🥋 in Sri Lanka</p>
+  </div>
+</footer>
+
+<script>
+  // Scroll progress
+  window.addEventListener('scroll', () => {
+    const el = document.getElementById('scrollLine');
+    const pct = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+    el.style.width = pct + '%';
+  });
+
+  // Intersection observer for fade-up
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Form submit
+  function handleSubmit(btn) {
+    btn.textContent = '✓ Enquiry Sent!';
+    btn.style.background = '#1a7a3a';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = 'Send Enquiry →';
+      btn.style.background = '';
+      btn.disabled = false;
+    }, 4000);
+  }
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
